@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="568" d:DesignHeight="418"
+             x:Class="katalog.AddItemScreen">
+    <DockPanel LastChildFill="True">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Dodaj nową pozycję"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,12" />
+
+        <StackPanel DockPanel.Dock="Bottom"
+                    Spacing="8"
+                    Margin="0,12,0,0">
+            <TextBlock Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Click="OnSaveClick">Zapisz</Button>
+                <Button Click="OnBackClick">Powrót do listy</Button>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Tytuł" Foreground="Gray" />
+                <TextBox Name="TitleTextBox" PlaceholderText="Wpisz tytuł" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Rok wydania" Foreground="Gray" />
+                <TextBox Name="YearTextBox" PlaceholderText="Np. 2024" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Ocena (1–10)" Foreground="Gray" />
+                <TextBox Name="RatingTextBox" PlaceholderText="Liczba od 1 do 10" />
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</UserControl>

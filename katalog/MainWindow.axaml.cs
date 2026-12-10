@@ -77,6 +77,12 @@ public partial class MainWindow : Window
         ShowSubScreen(detailsScreen);
     }
 
+    private void OnAddClick(object? sender, RoutedEventArgs e)
+    {
+        var addScreen = new AddItemScreen(DataFilePath, ShowListScreen);
+        ShowSubScreen(addScreen);
+    }
+
     private void OnRefreshClick(object? sender, RoutedEventArgs e)
     {
         LoadItems();
