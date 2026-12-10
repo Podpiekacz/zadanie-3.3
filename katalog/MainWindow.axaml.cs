@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -104,5 +105,11 @@ public partial class MainWindow : Window
         {
             OpenSelectedItemDetails();
         }
+    }
+
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        var lines = File.ReadAllLines("dane/pozycje.txt");
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
     }
 }

@@ -20,7 +20,9 @@
                     <Button Click="OnAddClick">Dodaj pozycję</Button>
                     <Button Name="DetailsButton" Click="OnDetailsClick" IsEnabled="False">Szczegóły</Button>
                     <Button Click="OnRefreshClick">Odśwież</Button>
+                    <Button Click="OnCountClick">Policz</Button>
                 </StackPanel>
+                <TextBlock Name="CountText" />
             </StackPanel>
 
             <ListBox Name="ItemsListBox"
