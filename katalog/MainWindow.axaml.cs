@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 
 namespace katalog;
@@ -43,10 +44,59 @@ public partial class MainWindow : Window
         StatusText.Text = _items.Count == 0
             ? "Brak pozycji w pliku dane/pozycje.txt."
             : $"Wczytano pozycji: {_items.Count}";
+
+        UpdateDetailsButtonState();
+    }
+
+    private CatalogItem? GetSelectedItem()
+    {
+        var index = ItemsListBox.SelectedIndex;
+        if (index < 0 || index >= _items.Count)
+        {
+            return null;
+        }
+
+        return _items[index];
+    }
+
+    private void UpdateDetailsButtonState()
+    {
+        DetailsButton.IsEnabled = GetSelectedItem() != null;
+    }
+
+    private void OpenSelectedItemDetails()
+    {
+        var selectedItem = GetSelectedItem();
+        if (selectedItem == null)
+        {
+            StatusText.Text = "Wybierz pozycję z listy, aby zobaczyć szczegóły.";
+            return;
+        }
+
+        var detailsScreen = new ItemDetailsScreen(selectedItem, ShowListScreen);
+        ShowSubScreen(detailsScreen);
     }
 
     private void OnRefreshClick(object? sender, RoutedEventArgs e)
     {
         LoadItems();
+    }
+
+    private void OnDetailsClick(object? sender, RoutedEventArgs e)
+    {
+        OpenSelectedItemDetails();
+    }
+
+    private void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        UpdateDetailsButtonState();
+    }
+
+    private void OnItemDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        if (GetSelectedItem() != null)
+        {
+            OpenSelectedItemDetails();
+        }
     }
 }
